@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>长文本查看器</title>
+  <script type="module" crossorigin src="./assets/index.23278791.js"></script>
+  <link rel="stylesheet" href="./assets/index.3b6d70f8.css">
+</head>
+
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="meta">
+        <span id="tableName" class="meta-table"></span>
+        <select id="fieldSelect" class="field-select" title="选择文本字段"></select>
+      </div>
+      <div class="meta">
+        <span id="posText" class="pos-text"></span>
+        <select id="lineSelect" class="field-select" title="行间距">
+          <option value="1">1</option>
+          <option value="1.25">1.25</option>
+          <option value="1.5">1.5</option>
+          <option value="1.75" selected>1.75</option>
+          <option value="2">2</option>
+        </select>
+        <button id="fsBtn" class="btn btn-icon" type="button" title="全屏编辑（Esc 退出）" aria-label="全屏">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="navbar">
+      <button id="prevBtn" class="btn btn-icon" type="button" title="上一条" aria-label="上一条">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 13 12 7 18 13"/><polyline points="6 20 12 14 18 20"/></svg>
+      </button>
+      <button id="nextBtn" class="btn btn-icon" type="button" title="下一条" aria-label="下一条">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 11 12 17 18 11"/><polyline points="6 4 12 10 18 4"/></svg>
+      </button>
+      <span class="nav-sep"></span>
+
+      <button id="undoBtn" class="btn btn-icon" type="button" title="撤销（Ctrl+Z）" aria-label="撤销">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+      </button>
+      <button id="redoBtn" class="btn btn-icon" type="button" title="重做（Ctrl+Y）" aria-label="重做">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+      </button>
+
+      <span class="nav-sep"></span>
+
+      <button id="copyBtn" class="btn btn-icon" type="button" title="复制全文" aria-label="复制全文">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+      <button id="topBtn" class="btn btn-icon" type="button" title="回到顶部" aria-label="回到顶部">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="4" x2="20" y2="4"/><line x1="12" y1="20" x2="12" y2="8"/><polyline points="7 12.5 12 7.5 17 12.5"/></svg>
+      </button>
+      <button id="bottomBtn" class="btn btn-icon" type="button" title="跳到底部" aria-label="跳到底部">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="20" x2="20" y2="20"/><line x1="12" y1="4" x2="12" y2="16"/><polyline points="7 11.5 12 16.5 17 11.5"/></svg>
+      </button>
+    </nav>
+
+    <section class="body">
+      <div id="emptyTip" class="tip">请在表格中点击一条记录或一个文本单元格，此处将完整展示并可直接修改该单元格内容。</div>
+      <textarea id="editPane" class="pane" hidden spellcheck="false"
+        placeholder="在此直接修改，停止输入后自动保存到表格。"></textarea>
+    </section>
+
+    <footer id="statusBar" class="status"></footer>
+  </div>
+
+  
+</body>
+
+</html>

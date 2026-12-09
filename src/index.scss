@@ -1,0 +1,330 @@
+:root,
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --text: #1f2329;
+  --border: rgba(31, 35, 41, 0.12);
+  --panel: rgba(31, 35, 41, 0.04);
+  --pane-bg: #ffffff;
+  --primary: #3370ff;
+  --primary-text: #ffffff;
+  --muted: #646a73;
+  --ok: #2ea121;
+  --error: #d83931;
+  --scrollbar: rgba(31, 35, 41, 0.25);
+}
+
+:root[data-theme='dark'] {
+  --bg: #1a1a1a;
+  --text: #e5e6eb;
+  --border: rgba(255, 255, 255, 0.14);
+  --panel: rgba(255, 255, 255, 0.06);
+  --pane-bg: #262626;
+  --primary: #4e83fd;
+  --primary-text: #ffffff;
+  --muted: rgba(229, 230, 235, 0.55);
+  --ok: #4bb543;
+  --error: #f05a52;
+  --scrollbar: rgba(255, 255, 255, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.topbar,
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.meta-table {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 110px;
+}
+
+.meta-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.field-select {
+  max-width: 150px;
+  font-size: 13px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--pane-bg);
+  color: var(--text);
+}
+
+.field-select option {
+  background: var(--pane-bg);
+  color: var(--text);
+}
+
+.btn {
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text);
+}
+
+.btn-ghost {
+  border-color: var(--border);
+  background: var(--panel);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.navbar {
+  justify-content: flex-start;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+/* 图标按钮：等宽正方形 */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  flex: 0 0 auto;
+}
+
+.btn-icon:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-icon svg {
+  display: block;
+}
+
+/* 上一条 / 下一条：文字按钮，窄屏压缩内边距 */
+.btn-navi {
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.nav-sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 2px 2px;
+  background: var(--border);
+  flex: 0 0 auto;
+}
+
+/* 记录位置：位于顶栏行高左侧 */
+.pos-text {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px;
+  gap: 8px;
+}
+
+.tip {
+  color: var(--muted);
+  line-height: 1.7;
+  padding: 8px 2px;
+}
+
+.pane {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  line-height: 1.75;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  resize: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--pane-bg);
+  outline: none;
+}
+
+.pane:focus {
+  border-color: var(--primary);
+}
+
+.pane[readonly] {
+  cursor: default;
+}
+
+.status {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 0 12px 8px;
+  min-height: 18px;
+}
+
+.status[data-kind='ok'] {
+  color: var(--ok);
+}
+
+.status[data-kind='error'] {
+  color: var(--error);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:fullscreen {
+  background: var(--bg);
+  overflow: hidden;
+}
+
+:fullscreen #app {
+  width: 100%;
+  height: 100%;
+}
+
+:fullscreen .body {
+  padding: 20px 28px;
+}
+
+:fullscreen .topbar,
+:fullscreen .navbar {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+/* ==== 窄屏适配：顶栏允许换行，计数固定宽度不被挤掉 ==== */
+.topbar {
+  flex-wrap: wrap;
+}
+
+.meta {
+  flex-wrap: wrap;
+}
+
+/* 记录位置计数：固定宽度、右对齐，不被字段下拉挤压 */
+.pos-text {
+  flex: 0 0 auto;
+  min-width: 56px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 顶栏两个下拉收窄，给计数和图标留出空间 */
+#fieldSelect {
+  max-width: 140px;
+}
+
+#lineSelect {
+  max-width: 100px;
+}
+
+/* 图标按钮略放大，配合加粗图标更饱满 */
+.btn-icon {
+  width: 30px;
+  height: 30px;
+}
+
+/* 导航行：图标按钮之间保持紧凑间距 */
+.navbar {
+  gap: 6px;
+}
+
+/* 字段下拉：保证至少能完整显示 6 个汉字，不被 flex 收缩压低 */
+#fieldSelect {
+  min-width: 132px;
+  max-width: 180px;
+  flex: 0 0 auto;
+}
+
+/* 行距下拉维持紧凑，内容最多 1.75 倍 */
+#lineSelect {
+  min-width: 92px;
+  flex: 0 0 auto;
+}
+
+/* 行距下拉去掉“倍”字后收窄，让出顶栏空间 */
+#lineSelect {
+  min-width: 72px;
+  max-width: 88px;
+}
